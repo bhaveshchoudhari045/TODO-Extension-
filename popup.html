@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Do It Now</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="bg-canvas"></canvas>
+
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">✓</div>
+        <div class="logo-text">
+          <div class="logo-main">DO IT NOW</div>
+          <div class="logo-sub">or regret later</div>
+        </div>
+      </div>
+
+      <div class="datetime-card">
+        <div class="date-big" id="date-display"></div>
+        <div class="time-big" id="time-display"></div>
+        <div class="day-display" id="day-display"></div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-title">Today's Progress</div>
+        <div class="radial-wrap">
+          <svg class="radial-svg" viewBox="0 0 120 120">
+            <circle class="radial-bg" cx="60" cy="60" r="50" />
+            <circle
+              class="radial-fill"
+              id="radial-fill"
+              cx="60"
+              cy="60"
+              r="50"
+              stroke-dasharray="314"
+              stroke-dashoffset="314"
+            />
+          </svg>
+          <div class="radial-center">
+            <div class="radial-pct" id="radial-pct">0%</div>
+            <div class="radial-lbl">done</div>
+          </div>
+        </div>
+        <div class="stat-pills">
+          <div class="stat-pill pill-green">
+            <span class="pill-num" id="stat-done">0</span>
+            <span class="pill-txt">Done</span>
+          </div>
+          <div class="stat-pill pill-orange">
+            <span class="pill-num" id="stat-remaining">0</span>
+            <span class="pill-txt">Left</span>
+          </div>
+          <div class="stat-pill pill-blue">
+            <span class="pill-num" id="stat-total">0</span>
+            <span class="pill-txt">Total</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="fab" id="add-btn">
+        <span class="fab-plus">+</span>
+        <span>Add Task</span>
+      </button>
+
+      <div class="sidebar-footer">
+        <div class="legend-title">Deadline Colors</div>
+        <div class="legend-item">
+          <span class="dot dot-blue"></span><span>20+ days</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot dot-green"></span><span>11–20 days</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot dot-yellow"></span><span>6–10 days</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot dot-orange"></span><span>3–5 days</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot dot-red-orange"></span><span>1–2 days</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot dot-red pulse-dot"></span><span>Overdue ⚡</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">Task Board</h1>
+          <div class="page-sub">Stay focused. Ship it.</div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input
+              type="text"
+              id="search-input"
+              class="search-input"
+              placeholder="Search tasks..."
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="column" id="col-todo">
+          <div class="col-header">
+            <div class="col-title">
+              <span class="col-dot active-dot"></span>In Progress
+            </div>
+            <div class="col-count" id="todo-count">0</div>
+          </div>
+          <div class="col-body" id="todo-list"></div>
+        </div>
+
+        <div class="column" id="col-done">
+          <div class="col-header">
+            <div class="col-title">
+              <span class="col-dot done-dot"></span>Completed
+            </div>
+            <div class="col-header-right">
+              <div class="col-count" id="done-count">0</div>
+              <button class="clear-btn" id="clear-all-btn">Clear all</button>
+            </div>
+          </div>
+          <div class="col-body" id="done-list"></div>
+        </div>
+      </div>
+    </main>
+
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-title">✦ New Task</div>
+          <button class="modal-close" id="cancel-btn">✕</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Task Name</label>
+          <input
+            type="text"
+            id="input-task"
+            class="form-input"
+            placeholder="What needs to be done?"
+          />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label"
+              >Deadline <span class="optional">optional</span></label
+            >
+            <input type="date" id="input-deadline" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Priority</label>
+            <select id="input-priority" class="form-input">
+              <option value="1">🔴 High</option>
+              <option value="2">🟠 Medium-High</option>
+              <option value="3" selected>🟡 Medium</option>
+              <option value="4">🟢 Low-Medium</option>
+              <option value="5">🔵 Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" id="cancel-btn2">Cancel</button>
+          <button class="btn-save" id="save-btn">Add Task →</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
